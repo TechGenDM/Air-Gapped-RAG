@@ -179,6 +179,18 @@ ollama pull gemma4:12b
 
 ## Setup & Local Execution
 
+### Quick Start: One Command
+
+From the repository root, start Ollama (if it isn't already running), the backend, and the frontend together:
+
+```bash
+./start.sh
+```
+
+The script checks the prerequisites, confirms `nomic-embed-text` and `gemma4:12b` are pulled, syncs backend and frontend dependencies, starts the backend on port 8000 and the frontend on port 3000, and waits until both respond. Press `Ctrl+C` to stop everything it started. Run `./start.sh --pull` to download missing models, `./start.sh --skip-install` to skip the dependency sync, or `./start.sh --help` for all options.
+
+The steps below set up and run each part by hand.
+
 ### 1. Backend Setup
 
 ```bash
