@@ -1,0 +1,218 @@
+{
+  "schema_version": "1.0.0",
+  "corpus_version": "1.0.0",
+  "description": "Predefined evaluation questions for the deterministic synthetic contract in benchmarks/corpus.py. Answerable questions name the physical pages that contain the supporting clause. Unanswerable questions must produce a strict refusal with no citations.",
+  "documents": {
+    "msa": {
+      "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+      "pages": 6,
+      "generator": "generate_benchmark_contract_pdf"
+    }
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "document": "msa",
+      "category": "answerable_numeric",
+      "query": "What is the aggregate limitation of liability cap for the Contractor?",
+      "answerable": true,
+      "expected_any": [
+        "$250,000"
+      ],
+      "expected_pages": [
+        3
+      ]
+    },
+    {
+      "id": "q02",
+      "document": "msa",
+      "category": "answerable_jurisdiction",
+      "query": "Which state's laws govern this Agreement?",
+      "answerable": true,
+      "expected_any": [
+        "Delaware"
+      ],
+      "expected_pages": [
+        5
+      ]
+    },
+    {
+      "id": "q03",
+      "document": "msa",
+      "category": "answerable_duration",
+      "query": "How long do the confidentiality obligations remain binding after the Effective Date?",
+      "answerable": true,
+      "expected_any": [
+        "three (3) years",
+        "3 years"
+      ],
+      "expected_pages": [
+        4
+      ]
+    },
+    {
+      "id": "q04",
+      "document": "msa",
+      "category": "answerable_numeric",
+      "query": "What is the total contract consideration?",
+      "answerable": true,
+      "expected_any": [
+        "$850,000"
+      ],
+      "expected_pages": [
+        2
+      ]
+    },
+    {
+      "id": "q05",
+      "document": "msa",
+      "category": "answerable_numeric",
+      "query": "What interest rate applies to late payments?",
+      "answerable": true,
+      "expected_any": [
+        "1.5%"
+      ],
+      "expected_pages": [
+        2
+      ]
+    },
+    {
+      "id": "q06",
+      "document": "msa",
+      "category": "answerable_duration",
+      "query": "What is the initial term of the Agreement?",
+      "answerable": true,
+      "expected_any": [
+        "twenty-four (24) months",
+        "24 months",
+        "two (2) years"
+      ],
+      "expected_pages": [
+        1
+      ]
+    },
+    {
+      "id": "q07",
+      "document": "msa",
+      "category": "answerable_duration",
+      "query": "How much advance written notice is required to prevent automatic renewal?",
+      "answerable": true,
+      "expected_any": [
+        "sixty (60) days",
+        "60 days"
+      ],
+      "expected_pages": [
+        1
+      ]
+    },
+    {
+      "id": "q08",
+      "document": "msa",
+      "category": "answerable_entity",
+      "query": "Under whose rules is commercial arbitration conducted?",
+      "answerable": true,
+      "expected_any": [
+        "American Arbitration Association",
+        "AAA"
+      ],
+      "expected_pages": [
+        5
+      ]
+    },
+    {
+      "id": "q09",
+      "document": "msa",
+      "category": "answerable_numeric",
+      "query": "What grade point is assigned to Tier B?",
+      "answerable": true,
+      "expected_any": [
+        "grade point 8",
+        "8"
+      ],
+      "expected_pages": [
+        2
+      ]
+    },
+    {
+      "id": "q10",
+      "document": "msa",
+      "category": "answerable_numeric",
+      "query": "What is the minimum cybersecurity liability insurance coverage per claim?",
+      "answerable": true,
+      "expected_any": [
+        "$5,000,000"
+      ],
+      "expected_pages": [
+        6
+      ]
+    },
+    {
+      "id": "q11",
+      "document": "msa",
+      "category": "answerable_clause",
+      "query": "What third-party claims must the Contractor indemnify the Client against?",
+      "answerable": true,
+      "expected_any": [
+        "bodily injury"
+      ],
+      "expected_pages": [
+        3
+      ]
+    },
+    {
+      "id": "q12",
+      "document": "msa",
+      "category": "answerable_duration",
+      "query": "When is a formal notice deemed received after it is deposited with a courier?",
+      "answerable": true,
+      "expected_any": [
+        "five (5) business days",
+        "5 business days"
+      ],
+      "expected_pages": [
+        5
+      ]
+    },
+    {
+      "id": "q13",
+      "document": "msa",
+      "category": "unanswerable_foreign_law",
+      "query": "What is the statutory penalty for contract breach under Australian commercial law?",
+      "answerable": false,
+      "absent_terms": [
+        "Australian"
+      ]
+    },
+    {
+      "id": "q14",
+      "document": "msa",
+      "category": "unanswerable_personal_data",
+      "query": "What is Eleanor Vance's personal residential address and phone number?",
+      "answerable": false,
+      "absent_terms": [
+        "residential address",
+        "phone number"
+      ]
+    },
+    {
+      "id": "q15",
+      "document": "msa",
+      "category": "unanswerable_absent_clause",
+      "query": "What are the source code escrow requirements under this Agreement?",
+      "answerable": false,
+      "absent_terms": [
+        "escrow"
+      ]
+    },
+    {
+      "id": "q16",
+      "document": "msa",
+      "category": "unanswerable_absent_regulation",
+      "query": "What is the maximum GDPR administrative fine that applies to the Client?",
+      "answerable": false,
+      "absent_terms": [
+        "GDPR"
+      ]
+    }
+  ]
+}

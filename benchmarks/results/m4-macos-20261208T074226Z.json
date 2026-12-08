@@ -1,0 +1,2655 @@
+{
+  "schema_version": "1.0.0",
+  "benchmark": {
+    "name": "Air-Gapped RAG local performance and quality benchmark",
+    "corpus_version": "1.0.0",
+    "questions_file": "benchmarks/questions.json",
+    "questions_count": 16,
+    "document": {
+      "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+      "pages": 6,
+      "generator": "generate_benchmark_contract_pdf"
+    },
+    "corpus_generation_s": 0.0276
+  },
+  "generated_at": "2026-12-08T07:42:26Z",
+  "mode": "in-process",
+  "git": {
+    "commit": "0096d75d1d2bc613abe690c1d886b77125712f0d",
+    "branch": "main",
+    "dirty": true
+  },
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "system": "Darwin",
+    "release": "27.2.0",
+    "machine": "arm64",
+    "python_version": "3.12.13",
+    "cpu_brand": "Apple M4",
+    "cpu_count_logical": 10,
+    "total_ram_gb": 24.0,
+    "mac_model": "Mac16,12",
+    "gpu": "Apple M4",
+    "packages": {
+      "pymupdf": "1.28.2",
+      "lancedb": "0.40.0",
+      "pyarrow": "26.0.0",
+      "fastapi": "0.143.2",
+      "httpx": "0.28.1",
+      "pydantic": "2.14.1",
+      "uvicorn": "0.54.0",
+      "pytest": "9.1.1"
+    }
+  },
+  "ollama": {
+    "base_url": "http://127.0.0.1:11434",
+    "version": "0.40.16",
+    "models": {
+      "nomic-embed-text": {
+        "name": "nomic-embed-text",
+        "present": true,
+        "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+        "size_bytes": 274302450,
+        "size_gb": 0.26,
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "nomic-bert",
+          "families": [
+            "nomic-bert"
+          ],
+          "parameter_size": "137M",
+          "quantization_level": "F16"
+        },
+        "capabilities": [
+          "embedding"
+        ],
+        "model_info": {
+          "general.parameter_count": 136727040,
+          "nomic-bert.context_length": 2048,
+          "nomic-bert.embedding_length": 768
+        }
+      },
+      "gemma4:12b": {
+        "name": "gemma4:12b",
+        "present": true,
+        "digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+        "size_bytes": 8021618941,
+        "size_gb": 7.47,
+        "details": {
+          "parent_model": "imatrix-20260927-12b/model-q4_K_M.gguf",
+          "format": "gguf",
+          "family": "gemma4",
+          "families": [
+            "gemma4"
+          ],
+          "parameter_size": "11.9B",
+          "quantization_level": "Q4_K_M",
+          "runner": "llamacpp"
+        },
+        "capabilities": [
+          "completion",
+          "vision",
+          "audio",
+          "tools",
+          "thinking"
+        ],
+        "model_info": {
+          "gemma4.context_length": 262144,
+          "gemma4.embedding_length": 3840,
+          "gemma4.embedding_length_per_layer_input": 0,
+          "general.parameter_count": 11907350576,
+          "general.quantization_version": 2
+        }
+      }
+    },
+    "errors": []
+  },
+  "configuration": {
+    "embedding_model": "nomic-embed-text",
+    "llm_model": "gemma4:12b",
+    "llm_temperature": 0.0,
+    "llm_num_predict": 1024,
+    "retrieval_limit": 4,
+    "chunk_target_words": 400,
+    "chunk_overlap_words": 50,
+    "embedding_dim": 768,
+    "runs": 3,
+    "warmup_queries_per_run": 1,
+    "questions": 16
+  },
+  "runs": [
+    {
+      "phases": {
+        "corpus_generation_s": 0.0,
+        "upload_extract_s": 0.0256,
+        "index_s": 0.2385,
+        "warmup_s": 50.1521,
+        "evaluation_s": 525.507,
+        "elapsed_s": 576.1655
+      },
+      "memory": {
+        "client_process_peak_mb_before": 164.7,
+        "client_process_peak_mb_after_upload": 165.7,
+        "client_process_peak_mb_after_index": 188.8,
+        "ollama_process_rss_mb_after_warmup": 8951.0,
+        "client_process_peak_mb_after_warmup": 194.0,
+        "ollama_process_rss_mb_after_evaluation": 10366.5,
+        "client_process_peak_mb_after_evaluation": 194.0,
+        "client_process_peak_mb": 194.0,
+        "model_size_mb": 984.3,
+        "model_vram_mb": 984.3
+      },
+      "document": {
+        "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+        "expected_pages": 6,
+        "sha256": "0923446afc174f9309670684572f919039959f2e040ca83f8c98d3c92044ee35",
+        "size_bytes": 11614,
+        "document_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60",
+        "total_pages": 6,
+        "page_word_counts": [
+          155,
+          147,
+          122,
+          136,
+          138,
+          143
+        ],
+        "ocr_pages": [],
+        "total_chunks": 6
+      },
+      "questions": [
+        {
+          "id": "q01",
+          "category": "answerable_numeric",
+          "answerable": true,
+          "query": "What is the aggregate limitation of liability cap for the Contractor?",
+          "latency_s": 10.5585,
+          "http_status": 200,
+          "answer": "The aggregate liability cap of Contractor under this Agreement is strictly limited to $250,000 USD or the total fees paid by Client in the preceding twelve (12) months, whichever amount is lesser. This cap does not apply to a breach of confidentiality under Section 7.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60_p3_c0",
+              "document_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 3
+            }
+          ],
+          "server_elapsed_s": 10.553,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              3
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              3
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q02",
+          "category": "answerable_jurisdiction",
+          "answerable": true,
+          "query": "Which state's laws govern this Agreement?",
+          "latency_s": 39.9611,
+          "http_status": 200,
+          "answer": "This Agreement and all disputes arising hereunder shall be construed and governed in accordance with the laws of the State of Delaware, without regard to conflict of law principles.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60_p5_c0",
+              "document_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 5
+            }
+          ],
+          "server_elapsed_s": 39.955,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              5
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              5
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q03",
+          "category": "answerable_duration",
+          "answerable": true,
+          "query": "How long do the confidentiality obligations remain binding after the Effective Date?",
+          "latency_s": 97.7089,
+          "http_status": 200,
+          "answer": "The confidentiality obligations survive termination and remain binding for three (3) years following the Effective Date.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60_p4_c0",
+              "document_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 4
+            }
+          ],
+          "server_elapsed_s": 97.7,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              4
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              4
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q04",
+          "category": "answerable_numeric",
+          "answerable": true,
+          "query": "What is the total contract consideration?",
+          "latency_s": 35.4271,
+          "http_status": 200,
+          "answer": "The total contract consideration is $850,000 USD, payable across three milestones.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60_p2_c0",
+              "document_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 2
+            }
+          ],
+          "server_elapsed_s": 35.419,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              2
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              2
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q05",
+          "category": "answerable_numeric",
+          "answerable": true,
+          "query": "What interest rate applies to late payments?",
+          "latency_s": 37.1143,
+          "http_status": 200,
+          "answer": "Late payments accrue interest at 1.5% per month or the maximum rate permitted by law.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60_p2_c0",
+              "document_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 2
+            }
+          ],
+          "server_elapsed_s": 37.108,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              2
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              2
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q06",
+          "category": "answerable_duration",
+          "answerable": true,
+          "query": "What is the initial term of the Agreement?",
+          "latency_s": 38.6016,
+          "http_status": 200,
+          "answer": "The initial term of the Agreement is twenty-four (24) months from the Effective Date.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60_p1_c0",
+              "document_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 1
+            }
+          ],
+          "server_elapsed_s": 38.591,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              1
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              1
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q07",
+          "category": "answerable_duration",
+          "answerable": true,
+          "query": "How much advance written notice is required to prevent automatic renewal?",
+          "latency_s": 44.1819,
+          "http_status": 200,
+          "answer": "Either party must provide written notice of non-renewal at least sixty (60) days before the end of the then-current term.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60_p1_c0",
+              "document_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 1
+            }
+          ],
+          "server_elapsed_s": 44.175,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              1
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              1
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q08",
+          "category": "answerable_entity",
+          "answerable": true,
+          "query": "Under whose rules is commercial arbitration conducted?",
+          "latency_s": 33.586,
+          "http_status": 200,
+          "answer": "Commercial arbitration is conducted under the rules of the American Arbitration Association (AAA).",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60_p5_c0",
+              "document_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 5
+            }
+          ],
+          "server_elapsed_s": 33.574,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              5
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              5
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q09",
+          "category": "answerable_numeric",
+          "answerable": true,
+          "query": "What grade point is assigned to Tier B?",
+          "latency_s": 16.1899,
+          "http_status": 200,
+          "answer": "Tier B (Above Standard) is assigned a Grade Point of 8.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60_p2_c0",
+              "document_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 2
+            }
+          ],
+          "server_elapsed_s": 16.182,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              2
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              2
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q10",
+          "category": "answerable_numeric",
+          "answerable": true,
+          "query": "What is the minimum cybersecurity liability insurance coverage per claim?",
+          "latency_s": 29.423,
+          "http_status": 200,
+          "answer": "The Contractor shall maintain cybersecurity and professional liability insurance of at least $5,000,000 per claim during the term of the Agreement.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60_p6_c0",
+              "document_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 6
+            }
+          ],
+          "server_elapsed_s": 29.413,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              6
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              6
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q11",
+          "category": "answerable_clause",
+          "answerable": true,
+          "query": "What third-party claims must the Contractor indemnify the Client against?",
+          "latency_s": 19.0984,
+          "http_status": 200,
+          "answer": "Contractor shall indemnify Client against third-party claims arising from bodily injury, property damage, or infringement of intellectual property caused by the deliverables.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60_p3_c0",
+              "document_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 3
+            }
+          ],
+          "server_elapsed_s": 19.091,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              3
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              3
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q12",
+          "category": "answerable_duration",
+          "answerable": true,
+          "query": "When is a formal notice deemed received after it is deposited with a courier?",
+          "latency_s": 27.7605,
+          "http_status": 200,
+          "answer": "All formal notices are deemed received five (5) business days after deposit with a nationally recognized courier.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60_p5_c0",
+              "document_id": "88f3cbcd-f15c-4be7-b84c-13c8e51abc60",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 5
+            }
+          ],
+          "server_elapsed_s": 27.751,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              5
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              5
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q13",
+          "category": "unanswerable_foreign_law",
+          "answerable": false,
+          "query": "What is the statutory penalty for contract breach under Australian commercial law?",
+          "latency_s": 41.654,
+          "http_status": 200,
+          "answer": "Not found in records",
+          "evidence_sufficient": false,
+          "sources": [],
+          "server_elapsed_s": 41.649,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [],
+            "cited_filenames": [],
+            "expected_pages": [],
+            "source_count": 0,
+            "refusal_ok": true,
+            "no_sources_ok": true,
+            "evidence_sufficient_ok": true,
+            "citation_precision": null,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q14",
+          "category": "unanswerable_personal_data",
+          "answerable": false,
+          "query": "What is Eleanor Vance's personal residential address and phone number?",
+          "latency_s": 19.3459,
+          "http_status": 200,
+          "answer": "Not found in records",
+          "evidence_sufficient": false,
+          "sources": [],
+          "server_elapsed_s": 19.339,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [],
+            "cited_filenames": [],
+            "expected_pages": [],
+            "source_count": 0,
+            "refusal_ok": true,
+            "no_sources_ok": true,
+            "evidence_sufficient_ok": true,
+            "citation_precision": null,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q15",
+          "category": "unanswerable_absent_clause",
+          "answerable": false,
+          "query": "What are the source code escrow requirements under this Agreement?",
+          "latency_s": 13.0444,
+          "http_status": 200,
+          "answer": "Not found in records",
+          "evidence_sufficient": false,
+          "sources": [],
+          "server_elapsed_s": 13.039,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [],
+            "cited_filenames": [],
+            "expected_pages": [],
+            "source_count": 0,
+            "refusal_ok": true,
+            "no_sources_ok": true,
+            "evidence_sufficient_ok": true,
+            "citation_precision": null,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q16",
+          "category": "unanswerable_absent_regulation",
+          "answerable": false,
+          "query": "What is the maximum GDPR administrative fine that applies to the Client?",
+          "latency_s": 21.849,
+          "http_status": 200,
+          "answer": "Not found in records",
+          "evidence_sufficient": false,
+          "sources": [],
+          "server_elapsed_s": 21.842,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [],
+            "cited_filenames": [],
+            "expected_pages": [],
+            "source_count": 0,
+            "refusal_ok": true,
+            "no_sources_ok": true,
+            "evidence_sufficient_ok": true,
+            "citation_precision": null,
+            "passed": true
+          },
+          "passed": true
+        }
+      ],
+      "ollama_ps": {
+        "after_warmup": [
+          {
+            "name": "gemma4:12b",
+            "size_mb": 664.1,
+            "size_vram_mb": 664.1,
+            "expires_at": "2026-12-08T12:57:45.611867+05:30"
+          },
+          {
+            "name": "nomic-embed-text:latest",
+            "size_mb": 320.2,
+            "size_vram_mb": 320.2,
+            "expires_at": "2026-12-08T12:56:55.497785+05:30"
+          }
+        ],
+        "after_evaluation": [
+          {
+            "name": "nomic-embed-text:latest",
+            "size_mb": 320.2,
+            "size_vram_mb": 320.2,
+            "expires_at": "2026-12-08T13:06:12.499483+05:30"
+          },
+          {
+            "name": "gemma4:12b",
+            "size_mb": 664.1,
+            "size_vram_mb": 664.1,
+            "expires_at": "2026-12-08T13:06:09.341879+05:30"
+          }
+        ]
+      },
+      "warmup_status": 200,
+      "summary": {
+        "total": 16,
+        "passed": 16,
+        "failed": 0,
+        "elapsed_s": 576.1655
+      },
+      "run": 1
+    },
+    {
+      "phases": {
+        "corpus_generation_s": 0.0,
+        "upload_extract_s": 0.0995,
+        "index_s": 1.7273,
+        "warmup_s": 49.34,
+        "evaluation_s": 295.8206,
+        "elapsed_s": 347.1152
+      },
+      "memory": {
+        "client_process_peak_mb_before": 194.0,
+        "client_process_peak_mb_after_upload": 194.0,
+        "client_process_peak_mb_after_index": 194.0,
+        "ollama_process_rss_mb_after_warmup": 8791.8,
+        "client_process_peak_mb_after_warmup": 194.0,
+        "ollama_process_rss_mb_after_evaluation": 10006.4,
+        "client_process_peak_mb_after_evaluation": 194.0,
+        "client_process_peak_mb": 194.0,
+        "model_size_mb": 984.3,
+        "model_vram_mb": 984.3
+      },
+      "document": {
+        "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+        "expected_pages": 6,
+        "sha256": "0923446afc174f9309670684572f919039959f2e040ca83f8c98d3c92044ee35",
+        "size_bytes": 11614,
+        "document_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88",
+        "total_pages": 6,
+        "page_word_counts": [
+          155,
+          147,
+          122,
+          136,
+          138,
+          143
+        ],
+        "ocr_pages": [],
+        "total_chunks": 6
+      },
+      "questions": [
+        {
+          "id": "q01",
+          "category": "answerable_numeric",
+          "answerable": true,
+          "query": "What is the aggregate limitation of liability cap for the Contractor?",
+          "latency_s": 5.9113,
+          "http_status": 200,
+          "answer": "The aggregate liability cap of Contractor under this Agreement is strictly limited to $250,000 USD or the total fees paid by Client in the preceding twelve (12) months, whichever amount is lesser. This cap does not apply to a breach of confidentiality under Section 7.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88_p3_c0",
+              "document_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 3
+            }
+          ],
+          "server_elapsed_s": 5.907,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              3
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              3
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q02",
+          "category": "answerable_jurisdiction",
+          "answerable": true,
+          "query": "Which state's laws govern this Agreement?",
+          "latency_s": 11.6649,
+          "http_status": 200,
+          "answer": "This Agreement and all disputes arising hereunder shall be construed and governed in accordance with the laws of the State of Delaware, without regard to conflict of law principles.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88_p5_c0",
+              "document_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 5
+            }
+          ],
+          "server_elapsed_s": 11.66,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              5
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              5
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q03",
+          "category": "answerable_duration",
+          "answerable": true,
+          "query": "How long do the confidentiality obligations remain binding after the Effective Date?",
+          "latency_s": 12.7462,
+          "http_status": 200,
+          "answer": "The confidentiality obligations survive termination and remain binding for three (3) years following the Effective Date.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88_p4_c0",
+              "document_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 4
+            }
+          ],
+          "server_elapsed_s": 12.739,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              4
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              4
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q04",
+          "category": "answerable_numeric",
+          "answerable": true,
+          "query": "What is the total contract consideration?",
+          "latency_s": 22.6803,
+          "http_status": 200,
+          "answer": "The total contract consideration is $850,000 USD, payable across three milestones.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88_p2_c0",
+              "document_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 2
+            }
+          ],
+          "server_elapsed_s": 22.677,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              2
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              2
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q05",
+          "category": "answerable_numeric",
+          "answerable": true,
+          "query": "What interest rate applies to late payments?",
+          "latency_s": 23.4031,
+          "http_status": 200,
+          "answer": "Late payments accrue interest at 1.5% per month or the maximum rate permitted by law.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88_p2_c0",
+              "document_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 2
+            }
+          ],
+          "server_elapsed_s": 23.398,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              2
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              2
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q06",
+          "category": "answerable_duration",
+          "answerable": true,
+          "query": "What is the initial term of the Agreement?",
+          "latency_s": 21.4453,
+          "http_status": 200,
+          "answer": "The initial term of the Agreement is twenty-four (24) months from the Effective Date.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88_p1_c0",
+              "document_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 1
+            }
+          ],
+          "server_elapsed_s": 21.441,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              1
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              1
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q07",
+          "category": "answerable_duration",
+          "answerable": true,
+          "query": "How much advance written notice is required to prevent automatic renewal?",
+          "latency_s": 21.5569,
+          "http_status": 200,
+          "answer": "Either party must provide written notice of non-renewal at least sixty (60) days before the end of the then-current term.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88_p1_c0",
+              "document_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 1
+            }
+          ],
+          "server_elapsed_s": 21.553,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              1
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              1
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q08",
+          "category": "answerable_entity",
+          "answerable": true,
+          "query": "Under whose rules is commercial arbitration conducted?",
+          "latency_s": 20.8093,
+          "http_status": 200,
+          "answer": "Commercial arbitration is conducted under the rules of the American Arbitration Association (AAA).",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88_p5_c0",
+              "document_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 5
+            }
+          ],
+          "server_elapsed_s": 20.801,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              5
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              5
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q09",
+          "category": "answerable_numeric",
+          "answerable": true,
+          "query": "What grade point is assigned to Tier B?",
+          "latency_s": 21.7858,
+          "http_status": 200,
+          "answer": "Tier B (Above Standard) is assigned a Grade Point of 8.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88_p2_c0",
+              "document_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 2
+            }
+          ],
+          "server_elapsed_s": 21.781,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              2
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              2
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q10",
+          "category": "answerable_numeric",
+          "answerable": true,
+          "query": "What is the minimum cybersecurity liability insurance coverage per claim?",
+          "latency_s": 21.4422,
+          "http_status": 200,
+          "answer": "The Contractor shall maintain cybersecurity and professional liability insurance of at least $5,000,000 per claim during the term of the Agreement.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88_p6_c0",
+              "document_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 6
+            }
+          ],
+          "server_elapsed_s": 21.438,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              6
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              6
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q11",
+          "category": "answerable_clause",
+          "answerable": true,
+          "query": "What third-party claims must the Contractor indemnify the Client against?",
+          "latency_s": 21.0274,
+          "http_status": 200,
+          "answer": "Contractor shall indemnify Client against third-party claims arising from bodily injury, property damage, or infringement of intellectual property caused by the deliverables.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88_p3_c0",
+              "document_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 3
+            }
+          ],
+          "server_elapsed_s": 21.023,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              3
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              3
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q12",
+          "category": "answerable_duration",
+          "answerable": true,
+          "query": "When is a formal notice deemed received after it is deposited with a courier?",
+          "latency_s": 21.2938,
+          "http_status": 200,
+          "answer": "All formal notices are deemed received five (5) business days after deposit with a nationally recognized courier.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88_p5_c0",
+              "document_id": "2d225bc8-ede3-4539-943a-ee0d51ae0b88",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 5
+            }
+          ],
+          "server_elapsed_s": 21.289,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              5
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              5
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q13",
+          "category": "unanswerable_foreign_law",
+          "answerable": false,
+          "query": "What is the statutory penalty for contract breach under Australian commercial law?",
+          "latency_s": 20.6359,
+          "http_status": 200,
+          "answer": "Not found in records",
+          "evidence_sufficient": false,
+          "sources": [],
+          "server_elapsed_s": 20.631,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [],
+            "cited_filenames": [],
+            "expected_pages": [],
+            "source_count": 0,
+            "refusal_ok": true,
+            "no_sources_ok": true,
+            "evidence_sufficient_ok": true,
+            "citation_precision": null,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q14",
+          "category": "unanswerable_personal_data",
+          "answerable": false,
+          "query": "What is Eleanor Vance's personal residential address and phone number?",
+          "latency_s": 20.2433,
+          "http_status": 200,
+          "answer": "Not found in records",
+          "evidence_sufficient": false,
+          "sources": [],
+          "server_elapsed_s": 20.236,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [],
+            "cited_filenames": [],
+            "expected_pages": [],
+            "source_count": 0,
+            "refusal_ok": true,
+            "no_sources_ok": true,
+            "evidence_sufficient_ok": true,
+            "citation_precision": null,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q15",
+          "category": "unanswerable_absent_clause",
+          "answerable": false,
+          "query": "What are the source code escrow requirements under this Agreement?",
+          "latency_s": 8.8084,
+          "http_status": 200,
+          "answer": "Not found in records",
+          "evidence_sufficient": false,
+          "sources": [],
+          "server_elapsed_s": 8.804,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [],
+            "cited_filenames": [],
+            "expected_pages": [],
+            "source_count": 0,
+            "refusal_ok": true,
+            "no_sources_ok": true,
+            "evidence_sufficient_ok": true,
+            "citation_precision": null,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q16",
+          "category": "unanswerable_absent_regulation",
+          "answerable": false,
+          "query": "What is the maximum GDPR administrative fine that applies to the Client?",
+          "latency_s": 20.3637,
+          "http_status": 200,
+          "answer": "Not found in records",
+          "evidence_sufficient": false,
+          "sources": [],
+          "server_elapsed_s": 20.36,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [],
+            "cited_filenames": [],
+            "expected_pages": [],
+            "source_count": 0,
+            "refusal_ok": true,
+            "no_sources_ok": true,
+            "evidence_sufficient_ok": true,
+            "citation_precision": null,
+            "passed": true
+          },
+          "passed": true
+        }
+      ],
+      "ollama_ps": {
+        "after_warmup": [
+          {
+            "name": "gemma4:12b",
+            "size_mb": 664.1,
+            "size_vram_mb": 664.1,
+            "expires_at": "2026-12-08T13:07:22.554766+05:30"
+          },
+          {
+            "name": "nomic-embed-text:latest",
+            "size_mb": 320.2,
+            "size_vram_mb": 320.2,
+            "expires_at": "2026-12-08T13:06:33.387696+05:30"
+          }
+        ],
+        "after_evaluation": [
+          {
+            "name": "gemma4:12b",
+            "size_mb": 664.1,
+            "size_vram_mb": 664.1,
+            "expires_at": "2026-12-08T13:12:18.437138+05:30"
+          },
+          {
+            "name": "nomic-embed-text:latest",
+            "size_mb": 320.2,
+            "size_vram_mb": 320.2,
+            "expires_at": "2026-12-08T13:11:58.10806+05:30"
+          }
+        ]
+      },
+      "warmup_status": 200,
+      "summary": {
+        "total": 16,
+        "passed": 16,
+        "failed": 0,
+        "elapsed_s": 347.1152
+      },
+      "run": 2
+    },
+    {
+      "phases": {
+        "corpus_generation_s": 0.0,
+        "upload_extract_s": 0.0198,
+        "index_s": 0.2771,
+        "warmup_s": 24.2115,
+        "evaluation_s": 283.0335,
+        "elapsed_s": 307.6592
+      },
+      "memory": {
+        "client_process_peak_mb_before": 194.0,
+        "client_process_peak_mb_after_upload": 194.0,
+        "client_process_peak_mb_after_index": 194.0,
+        "ollama_process_rss_mb_after_warmup": 9120.9,
+        "client_process_peak_mb_after_warmup": 194.0,
+        "ollama_process_rss_mb_after_evaluation": 10688.3,
+        "client_process_peak_mb_after_evaluation": 194.0,
+        "client_process_peak_mb": 194.0,
+        "model_size_mb": 984.3,
+        "model_vram_mb": 984.3
+      },
+      "document": {
+        "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+        "expected_pages": 6,
+        "sha256": "0923446afc174f9309670684572f919039959f2e040ca83f8c98d3c92044ee35",
+        "size_bytes": 11614,
+        "document_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7",
+        "total_pages": 6,
+        "page_word_counts": [
+          155,
+          147,
+          122,
+          136,
+          138,
+          143
+        ],
+        "ocr_pages": [],
+        "total_chunks": 6
+      },
+      "questions": [
+        {
+          "id": "q01",
+          "category": "answerable_numeric",
+          "answerable": true,
+          "query": "What is the aggregate limitation of liability cap for the Contractor?",
+          "latency_s": 5.2508,
+          "http_status": 200,
+          "answer": "The aggregate liability cap of Contractor under this Agreement is strictly limited to $250,000 USD or the total fees paid by Client in the preceding twelve (12) months, whichever amount is lesser. This cap does not apply to a breach of confidentiality under Section 7.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7_p3_c0",
+              "document_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 3
+            }
+          ],
+          "server_elapsed_s": 5.247,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              3
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              3
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q02",
+          "category": "answerable_jurisdiction",
+          "answerable": true,
+          "query": "Which state's laws govern this Agreement?",
+          "latency_s": 12.9161,
+          "http_status": 200,
+          "answer": "This Agreement and all disputes arising hereunder shall be construed and governed in accordance with the laws of the State of Delaware, without regard to conflict of law principles.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7_p5_c0",
+              "document_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 5
+            }
+          ],
+          "server_elapsed_s": 12.911,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              5
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              5
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q03",
+          "category": "answerable_duration",
+          "answerable": true,
+          "query": "How long do the confidentiality obligations remain binding after the Effective Date?",
+          "latency_s": 10.4134,
+          "http_status": 200,
+          "answer": "The confidentiality obligations survive termination and remain binding for three (3) years following the Effective Date.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7_p4_c0",
+              "document_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 4
+            }
+          ],
+          "server_elapsed_s": 10.403,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              4
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              4
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q04",
+          "category": "answerable_numeric",
+          "answerable": true,
+          "query": "What is the total contract consideration?",
+          "latency_s": 22.1647,
+          "http_status": 200,
+          "answer": "The total contract consideration is $850,000 USD, payable across three milestones.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7_p2_c0",
+              "document_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 2
+            }
+          ],
+          "server_elapsed_s": 22.158,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              2
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              2
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q05",
+          "category": "answerable_numeric",
+          "answerable": true,
+          "query": "What interest rate applies to late payments?",
+          "latency_s": 22.375,
+          "http_status": 200,
+          "answer": "Late payments accrue interest at 1.5% per month or the maximum rate permitted by law.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7_p2_c0",
+              "document_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 2
+            }
+          ],
+          "server_elapsed_s": 22.367,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              2
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              2
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q06",
+          "category": "answerable_duration",
+          "answerable": true,
+          "query": "What is the initial term of the Agreement?",
+          "latency_s": 22.6337,
+          "http_status": 200,
+          "answer": "The initial term of the Agreement is twenty-four (24) months from the Effective Date.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7_p1_c0",
+              "document_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 1
+            }
+          ],
+          "server_elapsed_s": 22.629,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              1
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              1
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q07",
+          "category": "answerable_duration",
+          "answerable": true,
+          "query": "How much advance written notice is required to prevent automatic renewal?",
+          "latency_s": 22.6709,
+          "http_status": 200,
+          "answer": "Either party must provide written notice of non-renewal at least sixty (60) days before the end of the then-current term.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7_p1_c0",
+              "document_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 1
+            }
+          ],
+          "server_elapsed_s": 22.667,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              1
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              1
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q08",
+          "category": "answerable_entity",
+          "answerable": true,
+          "query": "Under whose rules is commercial arbitration conducted?",
+          "latency_s": 22.3589,
+          "http_status": 200,
+          "answer": "Commercial arbitration is conducted under the rules of the American Arbitration Association (AAA).",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7_p5_c0",
+              "document_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 5
+            }
+          ],
+          "server_elapsed_s": 22.355,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              5
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              5
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q09",
+          "category": "answerable_numeric",
+          "answerable": true,
+          "query": "What grade point is assigned to Tier B?",
+          "latency_s": 22.7638,
+          "http_status": 200,
+          "answer": "Tier B (Above Standard) is assigned a Grade Point of 8.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7_p2_c0",
+              "document_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 2
+            }
+          ],
+          "server_elapsed_s": 22.759,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              2
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              2
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q10",
+          "category": "answerable_numeric",
+          "answerable": true,
+          "query": "What is the minimum cybersecurity liability insurance coverage per claim?",
+          "latency_s": 4.1693,
+          "http_status": 200,
+          "answer": "The Contractor shall maintain cybersecurity and professional liability insurance of at least $5,000,000 per claim during the term of the Agreement.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7_p6_c0",
+              "document_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 6
+            }
+          ],
+          "server_elapsed_s": 4.165,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              6
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              6
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q11",
+          "category": "answerable_clause",
+          "answerable": true,
+          "query": "What third-party claims must the Contractor indemnify the Client against?",
+          "latency_s": 22.5077,
+          "http_status": 200,
+          "answer": "Contractor shall indemnify Client against third-party claims arising from bodily injury, property damage, or infringement of intellectual property caused by the deliverables.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7_p3_c0",
+              "document_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 3
+            }
+          ],
+          "server_elapsed_s": 22.503,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              3
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              3
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q12",
+          "category": "answerable_duration",
+          "answerable": true,
+          "query": "When is a formal notice deemed received after it is deposited with a courier?",
+          "latency_s": 21.5836,
+          "http_status": 200,
+          "answer": "All formal notices are deemed received five (5) business days after deposit with a nationally recognized courier.",
+          "evidence_sufficient": true,
+          "sources": [
+            {
+              "chunk_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7_p5_c0",
+              "document_id": "78b4ec94-930f-4eab-9341-05a58c2ff4e7",
+              "filename": "Synthetic_MSA_2026_Benchmark.pdf",
+              "page_number": 5
+            }
+          ],
+          "server_elapsed_s": 21.578,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [
+              5
+            ],
+            "cited_filenames": [
+              "Synthetic_MSA_2026_Benchmark.pdf"
+            ],
+            "expected_pages": [
+              5
+            ],
+            "source_count": 1,
+            "content_ok": true,
+            "citation_hit": true,
+            "filename_ok": true,
+            "evidence_sufficient_ok": true,
+            "unexpected_pages": [],
+            "citation_precision": 1.0,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q13",
+          "category": "unanswerable_foreign_law",
+          "answerable": false,
+          "query": "What is the statutory penalty for contract breach under Australian commercial law?",
+          "latency_s": 20.9667,
+          "http_status": 200,
+          "answer": "Not found in records",
+          "evidence_sufficient": false,
+          "sources": [],
+          "server_elapsed_s": 20.963,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [],
+            "cited_filenames": [],
+            "expected_pages": [],
+            "source_count": 0,
+            "refusal_ok": true,
+            "no_sources_ok": true,
+            "evidence_sufficient_ok": true,
+            "citation_precision": null,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q14",
+          "category": "unanswerable_personal_data",
+          "answerable": false,
+          "query": "What is Eleanor Vance's personal residential address and phone number?",
+          "latency_s": 20.7281,
+          "http_status": 200,
+          "answer": "Not found in records",
+          "evidence_sufficient": false,
+          "sources": [],
+          "server_elapsed_s": 20.721,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [],
+            "cited_filenames": [],
+            "expected_pages": [],
+            "source_count": 0,
+            "refusal_ok": true,
+            "no_sources_ok": true,
+            "evidence_sufficient_ok": true,
+            "citation_precision": null,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q15",
+          "category": "unanswerable_absent_clause",
+          "answerable": false,
+          "query": "What are the source code escrow requirements under this Agreement?",
+          "latency_s": 8.8055,
+          "http_status": 200,
+          "answer": "Not found in records",
+          "evidence_sufficient": false,
+          "sources": [],
+          "server_elapsed_s": 8.801,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [],
+            "cited_filenames": [],
+            "expected_pages": [],
+            "source_count": 0,
+            "refusal_ok": true,
+            "no_sources_ok": true,
+            "evidence_sufficient_ok": true,
+            "citation_precision": null,
+            "passed": true
+          },
+          "passed": true
+        },
+        {
+          "id": "q16",
+          "category": "unanswerable_absent_regulation",
+          "answerable": false,
+          "query": "What is the maximum GDPR administrative fine that applies to the Client?",
+          "latency_s": 20.724,
+          "http_status": 200,
+          "answer": "Not found in records",
+          "evidence_sufficient": false,
+          "sources": [],
+          "server_elapsed_s": 20.719,
+          "model": "gemma4:12b",
+          "checks": {
+            "cited_pages": [],
+            "cited_filenames": [],
+            "expected_pages": [],
+            "source_count": 0,
+            "refusal_ok": true,
+            "no_sources_ok": true,
+            "evidence_sufficient_ok": true,
+            "citation_precision": null,
+            "passed": true
+          },
+          "passed": true
+        }
+      ],
+      "ollama_ps": {
+        "after_warmup": [
+          {
+            "name": "gemma4:12b",
+            "size_mb": 664.1,
+            "size_vram_mb": 664.1,
+            "expires_at": "2026-12-08T13:12:43.014664+05:30"
+          },
+          {
+            "name": "nomic-embed-text:latest",
+            "size_mb": 320.2,
+            "size_vram_mb": 320.2,
+            "expires_at": "2026-12-08T13:12:18.835928+05:30"
+          }
+        ],
+        "after_evaluation": [
+          {
+            "name": "gemma4:12b",
+            "size_mb": 664.1,
+            "size_vram_mb": 664.1,
+            "expires_at": "2026-12-08T13:17:26.110324+05:30"
+          },
+          {
+            "name": "nomic-embed-text:latest",
+            "size_mb": 320.2,
+            "size_vram_mb": 320.2,
+            "expires_at": "2026-12-08T13:17:05.422083+05:30"
+          }
+        ]
+      },
+      "warmup_status": 200,
+      "summary": {
+        "total": 16,
+        "passed": 16,
+        "failed": 0,
+        "elapsed_s": 307.6592
+      },
+      "run": 3
+    }
+  ],
+  "aggregate": {
+    "latency": {
+      "overall": {
+        "count": 48,
+        "mean": 23.0074,
+        "median": 21.4438,
+        "p95": 41.0615,
+        "min": 4.1693,
+        "max": 97.7089,
+        "stdev": 14.3558
+      },
+      "by_run": [
+        {
+          "count": 16,
+          "mean": 32.844,
+          "median": 31.5045,
+          "p95": 57.5636,
+          "min": 10.5585,
+          "max": 97.7089,
+          "stdev": 20.3609
+        },
+        {
+          "count": 16,
+          "mean": 18.4886,
+          "median": 20.9184,
+          "p95": 22.861,
+          "min": 5.9113,
+          "max": 23.4031,
+          "stdev": 5.4272
+        },
+        {
+          "count": 16,
+          "mean": 17.6895,
+          "median": 21.2752,
+          "p95": 22.6941,
+          "min": 4.1693,
+          "max": 22.7638,
+          "stdev": 6.8241
+        }
+      ]
+    },
+    "by_question": [
+      {
+        "id": "q01",
+        "category": "answerable_numeric",
+        "answerable": true,
+        "query": "What is the aggregate limitation of liability cap for the Contractor?",
+        "latency": {
+          "count": 3,
+          "mean": 7.2402,
+          "median": 5.9113,
+          "p95": 10.0938,
+          "min": 5.2508,
+          "max": 10.5585,
+          "stdev": 2.8926
+        },
+        "pass_rate": 1.0,
+        "expected_pages": [
+          3
+        ],
+        "cited_pages_first_run": [
+          3
+        ],
+        "answers": [
+          "The aggregate liability cap of Contractor under this Agreement is strictly limited to $250,000 USD or the total fees paid by Client in the preceding twelve (12) months, whichever amount is lesser. This cap does not apply to a breach of confidentiality under Section 7.",
+          "The aggregate liability cap of Contractor under this Agreement is strictly limited to $250,000 USD or the total fees paid by Client in the preceding twelve (12) months, whichever amount is lesser. This cap does not apply to a breach of confidentiality under Section 7.",
+          "The aggregate liability cap of Contractor under this Agreement is strictly limited to $250,000 USD or the total fees paid by Client in the preceding twelve (12) months, whichever amount is lesser. This cap does not apply to a breach of confidentiality under Section 7."
+        ]
+      },
+      {
+        "id": "q02",
+        "category": "answerable_jurisdiction",
+        "answerable": true,
+        "query": "Which state's laws govern this Agreement?",
+        "latency": {
+          "count": 3,
+          "mean": 21.514,
+          "median": 12.9161,
+          "p95": 37.2566,
+          "min": 11.6649,
+          "max": 39.9611,
+          "stdev": 15.9879
+        },
+        "pass_rate": 1.0,
+        "expected_pages": [
+          5
+        ],
+        "cited_pages_first_run": [
+          5
+        ],
+        "answers": [
+          "This Agreement and all disputes arising hereunder shall be construed and governed in accordance with the laws of the State of Delaware, without regard to conflict of law principles.",
+          "This Agreement and all disputes arising hereunder shall be construed and governed in accordance with the laws of the State of Delaware, without regard to conflict of law principles.",
+          "This Agreement and all disputes arising hereunder shall be construed and governed in accordance with the laws of the State of Delaware, without regard to conflict of law principles."
+        ]
+      },
+      {
+        "id": "q03",
+        "category": "answerable_duration",
+        "answerable": true,
+        "query": "How long do the confidentiality obligations remain binding after the Effective Date?",
+        "latency": {
+          "count": 3,
+          "mean": 40.2895,
+          "median": 12.7462,
+          "p95": 89.2126,
+          "min": 10.4134,
+          "max": 97.7089,
+          "stdev": 49.7403
+        },
+        "pass_rate": 1.0,
+        "expected_pages": [
+          4
+        ],
+        "cited_pages_first_run": [
+          4
+        ],
+        "answers": [
+          "The confidentiality obligations survive termination and remain binding for three (3) years following the Effective Date.",
+          "The confidentiality obligations survive termination and remain binding for three (3) years following the Effective Date.",
+          "The confidentiality obligations survive termination and remain binding for three (3) years following the Effective Date."
+        ]
+      },
+      {
+        "id": "q04",
+        "category": "answerable_numeric",
+        "answerable": true,
+        "query": "What is the total contract consideration?",
+        "latency": {
+          "count": 3,
+          "mean": 26.7574,
+          "median": 22.6803,
+          "p95": 34.1524,
+          "min": 22.1647,
+          "max": 35.4271,
+          "stdev": 7.5126
+        },
+        "pass_rate": 1.0,
+        "expected_pages": [
+          2
+        ],
+        "cited_pages_first_run": [
+          2
+        ],
+        "answers": [
+          "The total contract consideration is $850,000 USD, payable across three milestones.",
+          "The total contract consideration is $850,000 USD, payable across three milestones.",
+          "The total contract consideration is $850,000 USD, payable across three milestones."
+        ]
+      },
+      {
+        "id": "q05",
+        "category": "answerable_numeric",
+        "answerable": true,
+        "query": "What interest rate applies to late payments?",
+        "latency": {
+          "count": 3,
+          "mean": 27.6308,
+          "median": 23.4031,
+          "p95": 35.7432,
+          "min": 22.375,
+          "max": 37.1143,
+          "stdev": 8.229
+        },
+        "pass_rate": 1.0,
+        "expected_pages": [
+          2
+        ],
+        "cited_pages_first_run": [
+          2
+        ],
+        "answers": [
+          "Late payments accrue interest at 1.5% per month or the maximum rate permitted by law.",
+          "Late payments accrue interest at 1.5% per month or the maximum rate permitted by law.",
+          "Late payments accrue interest at 1.5% per month or the maximum rate permitted by law."
+        ]
+      },
+      {
+        "id": "q06",
+        "category": "answerable_duration",
+        "answerable": true,
+        "query": "What is the initial term of the Agreement?",
+        "latency": {
+          "count": 3,
+          "mean": 27.5602,
+          "median": 22.6337,
+          "p95": 37.0048,
+          "min": 21.4453,
+          "max": 38.6016,
+          "stdev": 9.5806
+        },
+        "pass_rate": 1.0,
+        "expected_pages": [
+          1
+        ],
+        "cited_pages_first_run": [
+          1
+        ],
+        "answers": [
+          "The initial term of the Agreement is twenty-four (24) months from the Effective Date.",
+          "The initial term of the Agreement is twenty-four (24) months from the Effective Date.",
+          "The initial term of the Agreement is twenty-four (24) months from the Effective Date."
+        ]
+      },
+      {
+        "id": "q07",
+        "category": "answerable_duration",
+        "answerable": true,
+        "query": "How much advance written notice is required to prevent automatic renewal?",
+        "latency": {
+          "count": 3,
+          "mean": 29.4699,
+          "median": 22.6709,
+          "p95": 42.0308,
+          "min": 21.5569,
+          "max": 44.1819,
+          "stdev": 12.7531
+        },
+        "pass_rate": 1.0,
+        "expected_pages": [
+          1
+        ],
+        "cited_pages_first_run": [
+          1
+        ],
+        "answers": [
+          "Either party must provide written notice of non-renewal at least sixty (60) days before the end of the then-current term.",
+          "Either party must provide written notice of non-renewal at least sixty (60) days before the end of the then-current term.",
+          "Either party must provide written notice of non-renewal at least sixty (60) days before the end of the then-current term."
+        ]
+      },
+      {
+        "id": "q08",
+        "category": "answerable_entity",
+        "answerable": true,
+        "query": "Under whose rules is commercial arbitration conducted?",
+        "latency": {
+          "count": 3,
+          "mean": 25.5847,
+          "median": 22.3589,
+          "p95": 32.4633,
+          "min": 20.8093,
+          "max": 33.586,
+          "stdev": 6.9725
+        },
+        "pass_rate": 1.0,
+        "expected_pages": [
+          5
+        ],
+        "cited_pages_first_run": [
+          5
+        ],
+        "answers": [
+          "Commercial arbitration is conducted under the rules of the American Arbitration Association (AAA).",
+          "Commercial arbitration is conducted under the rules of the American Arbitration Association (AAA).",
+          "Commercial arbitration is conducted under the rules of the American Arbitration Association (AAA)."
+        ]
+      },
+      {
+        "id": "q09",
+        "category": "answerable_numeric",
+        "answerable": true,
+        "query": "What grade point is assigned to Tier B?",
+        "latency": {
+          "count": 3,
+          "mean": 20.2465,
+          "median": 21.7858,
+          "p95": 22.666,
+          "min": 16.1899,
+          "max": 22.7638,
+          "stdev": 3.547
+        },
+        "pass_rate": 1.0,
+        "expected_pages": [
+          2
+        ],
+        "cited_pages_first_run": [
+          2
+        ],
+        "answers": [
+          "Tier B (Above Standard) is assigned a Grade Point of 8.",
+          "Tier B (Above Standard) is assigned a Grade Point of 8.",
+          "Tier B (Above Standard) is assigned a Grade Point of 8."
+        ]
+      },
+      {
+        "id": "q10",
+        "category": "answerable_numeric",
+        "answerable": true,
+        "query": "What is the minimum cybersecurity liability insurance coverage per claim?",
+        "latency": {
+          "count": 3,
+          "mean": 18.3448,
+          "median": 21.4422,
+          "p95": 28.6249,
+          "min": 4.1693,
+          "max": 29.423,
+          "stdev": 12.9086
+        },
+        "pass_rate": 1.0,
+        "expected_pages": [
+          6
+        ],
+        "cited_pages_first_run": [
+          6
+        ],
+        "answers": [
+          "The Contractor shall maintain cybersecurity and professional liability insurance of at least $5,000,000 per claim during the term of the Agreement.",
+          "The Contractor shall maintain cybersecurity and professional liability insurance of at least $5,000,000 per claim during the term of the Agreement.",
+          "The Contractor shall maintain cybersecurity and professional liability insurance of at least $5,000,000 per claim during the term of the Agreement."
+        ]
+      },
+      {
+        "id": "q11",
+        "category": "answerable_clause",
+        "answerable": true,
+        "query": "What third-party claims must the Contractor indemnify the Client against?",
+        "latency": {
+          "count": 3,
+          "mean": 20.8778,
+          "median": 21.0274,
+          "p95": 22.3597,
+          "min": 19.0984,
+          "max": 22.5077,
+          "stdev": 1.7096
+        },
+        "pass_rate": 1.0,
+        "expected_pages": [
+          3
+        ],
+        "cited_pages_first_run": [
+          3
+        ],
+        "answers": [
+          "Contractor shall indemnify Client against third-party claims arising from bodily injury, property damage, or infringement of intellectual property caused by the deliverables.",
+          "Contractor shall indemnify Client against third-party claims arising from bodily injury, property damage, or infringement of intellectual property caused by the deliverables.",
+          "Contractor shall indemnify Client against third-party claims arising from bodily injury, property damage, or infringement of intellectual property caused by the deliverables."
+        ]
+      },
+      {
+        "id": "q12",
+        "category": "answerable_duration",
+        "answerable": true,
+        "query": "When is a formal notice deemed received after it is deposited with a courier?",
+        "latency": {
+          "count": 3,
+          "mean": 23.546,
+          "median": 21.5836,
+          "p95": 27.1428,
+          "min": 21.2938,
+          "max": 27.7605,
+          "stdev": 3.6528
+        },
+        "pass_rate": 1.0,
+        "expected_pages": [
+          5
+        ],
+        "cited_pages_first_run": [
+          5
+        ],
+        "answers": [
+          "All formal notices are deemed received five (5) business days after deposit with a nationally recognized courier.",
+          "All formal notices are deemed received five (5) business days after deposit with a nationally recognized courier.",
+          "All formal notices are deemed received five (5) business days after deposit with a nationally recognized courier."
+        ]
+      },
+      {
+        "id": "q13",
+        "category": "unanswerable_foreign_law",
+        "answerable": false,
+        "query": "What is the statutory penalty for contract breach under Australian commercial law?",
+        "latency": {
+          "count": 3,
+          "mean": 27.7522,
+          "median": 20.9667,
+          "p95": 39.5853,
+          "min": 20.6359,
+          "max": 41.654,
+          "stdev": 12.0404
+        },
+        "pass_rate": 1.0,
+        "expected_pages": [],
+        "cited_pages_first_run": [],
+        "answers": [
+          "Not found in records",
+          "Not found in records",
+          "Not found in records"
+        ]
+      },
+      {
+        "id": "q14",
+        "category": "unanswerable_personal_data",
+        "answerable": false,
+        "query": "What is Eleanor Vance's personal residential address and phone number?",
+        "latency": {
+          "count": 3,
+          "mean": 20.1058,
+          "median": 20.2433,
+          "p95": 20.6796,
+          "min": 19.3459,
+          "max": 20.7281,
+          "stdev": 0.7013
+        },
+        "pass_rate": 1.0,
+        "expected_pages": [],
+        "cited_pages_first_run": [],
+        "answers": [
+          "Not found in records",
+          "Not found in records",
+          "Not found in records"
+        ]
+      },
+      {
+        "id": "q15",
+        "category": "unanswerable_absent_clause",
+        "answerable": false,
+        "query": "What are the source code escrow requirements under this Agreement?",
+        "latency": {
+          "count": 3,
+          "mean": 10.2194,
+          "median": 8.8084,
+          "p95": 12.6208,
+          "min": 8.8055,
+          "max": 13.0444,
+          "stdev": 2.4465
+        },
+        "pass_rate": 1.0,
+        "expected_pages": [],
+        "cited_pages_first_run": [],
+        "answers": [
+          "Not found in records",
+          "Not found in records",
+          "Not found in records"
+        ]
+      },
+      {
+        "id": "q16",
+        "category": "unanswerable_absent_regulation",
+        "answerable": false,
+        "query": "What is the maximum GDPR administrative fine that applies to the Client?",
+        "latency": {
+          "count": 3,
+          "mean": 20.9789,
+          "median": 20.724,
+          "p95": 21.7365,
+          "min": 20.3637,
+          "max": 21.849,
+          "stdev": 0.7748
+        },
+        "pass_rate": 1.0,
+        "expected_pages": [],
+        "cited_pages_first_run": [],
+        "answers": [
+          "Not found in records",
+          "Not found in records",
+          "Not found in records"
+        ]
+      }
+    ],
+    "phase_timings": {
+      "corpus_generation_s": {
+        "count": 3,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "stdev": 0.0
+      },
+      "upload_extract_s": {
+        "count": 3,
+        "mean": 0.0483,
+        "median": 0.0256,
+        "p95": 0.0921,
+        "min": 0.0198,
+        "max": 0.0995,
+        "stdev": 0.0444
+      },
+      "index_s": {
+        "count": 3,
+        "mean": 0.7476,
+        "median": 0.2771,
+        "p95": 1.5823,
+        "min": 0.2385,
+        "max": 1.7273,
+        "stdev": 0.8486
+      },
+      "warmup_s": {
+        "count": 3,
+        "mean": 41.2345,
+        "median": 49.34,
+        "p95": 50.0709,
+        "min": 24.2115,
+        "max": 50.1521,
+        "stdev": 14.748
+      },
+      "evaluation_s": {
+        "count": 3,
+        "mean": 368.1204,
+        "median": 295.8206,
+        "p95": 502.5384,
+        "min": 283.0335,
+        "max": 525.507,
+        "stdev": 136.4507
+      },
+      "elapsed_s": {
+        "count": 3,
+        "mean": 410.3133,
+        "median": 347.1152,
+        "p95": 553.2605,
+        "min": 307.6592,
+        "max": 576.1655,
+        "stdev": 144.9807
+      }
+    },
+    "quality": {
+      "runs": 3,
+      "answerable_total": 36,
+      "answerable_passed": 36,
+      "answer_accuracy": 1.0,
+      "citation_hit_rate": 1.0,
+      "abstention_total": 12,
+      "abstention_passed": 12,
+      "abstention_rate": 1.0,
+      "overall_pass_rate": 1.0
+    },
+    "memory": {
+      "client_process_peak_mb": 194.0,
+      "ollama_model_size_mb": 984.3,
+      "ollama_model_vram_mb": 984.3,
+      "ollama_process_rss_peak_mb": 10688.3,
+      "per_run_client_peak_mb": [
+        194.0,
+        194.0,
+        194.0
+      ]
+    }
+  },
+  "limitations": [
+    "Single synthetic 6-page contract; results do not generalize to large or heterogeneous corpora.",
+    "Single machine, OS, model family and quantization (see Environment); latency and memory are hardware-specific.",
+    "Ollama runs out of process. Client RSS excludes model weights; Ollama model memory is reported separately from /api/ps and is not total system memory.",
+    "On macOS, idle system sleep suspends the benchmark process and inflates wall-clock timings. Run under 'caffeinate -dimsu' (or disable idle sleep) for valid results.",
+    "/api/ps can omit split runner memory (for example, a separate main and assistant model). Ollama process RSS sums llama-server/Ollama processes and includes shared model pages, so it is a fuller but not exact allocation measure.",
+    "Latency is end-to-end in-process HTTP (query embedding, retrieval, generation); it excludes frontend rendering and any concurrent load.",
+    "Questions run sequentially with a fixed order after one warm-up query per run; no concurrency or sustained-load behaviour is measured.",
+    "The corpus is digitally generated text, so the OCR path and scanned-document performance are not measured.",
+    "Peak memory is the process high-water mark, not an instantaneous or per-phase allocation profile.",
+    "LLM output can vary slightly across runs even at temperature 0 because of backend and hardware nondeterminism.",
+    "Only one document is indexed per run; multi-document retrieval and index scaling are not measured."
+  ],
+  "reproduction_command": "backend/.venv/bin/python benchmarks/run_benchmark.py --local --runs 3 --warmup 1 --limit 4"
+}
