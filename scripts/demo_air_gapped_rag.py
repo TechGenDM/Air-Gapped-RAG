@@ -9,124 +9,20 @@ and unanswerable queries to verify:
 """
 
 import argparse
-import io
 import sys
 import time
 from pathlib import Path
 
 import httpx
-import pymupdf
 
 
-def generate_synthetic_contract_pdf() -> bytes:
-    """Generate a 3-page synthetic Master Services Agreement with tables and clauses."""
-    doc = pymupdf.open()
+# The synthetic contract text lives in benchmarks/corpus.py so the demo and the
+# benchmark corpus cannot drift apart.
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
 
-    # --- Page 1: Engagement, Scope & Payment Schedule ---
-    p1 = doc.new_page(width=595, height=842)
-    p1.insert_text((50, 60), "MASTER SERVICES AGREEMENT", fontsize=16, fontname="helv")
-    p1.insert_text((50, 85), "Document Identifier: MSA-2026-SYNTH-001", fontsize=9, fontname="helv")
-    p1.insert_text(
-        (50, 115),
-        "This Master Services Agreement ('Agreement') is entered into as of October 1, 2026,\n"
-        "by and between Meridian Dynamics Corp ('Client') and Nexus Robotics LLC ('Contractor').",
-        fontsize=10,
-        fontname="helv",
-    )
-    p1.insert_text((50, 160), "1. SCOPE OF SERVICES", fontsize=12, fontname="helv")
-    p1.insert_text(
-        (50, 180),
-        "Contractor agrees to design, manufacture, and deliver autonomous industrial inspection units\n"
-        "as specified in Exhibit A. All deliverables must satisfy ISO-9001 quality criteria.",
-        fontsize=10,
-        fontname="helv",
-    )
-    p1.insert_text((50, 230), "2. PAYMENT TERMS AND SCHEDULE", fontsize=12, fontname="helv")
-    p1.insert_text(
-        (50, 250),
-        "Total contract consideration is $850,000 USD payable across milestone deliverables:\n"
-        "- Milestone 1 (Design Approval): $250,000 payable net 30 days from sign-off.\n"
-        "- Milestone 2 (Prototype Validation): $350,000 payable net 30 days from laboratory test.\n"
-        "- Milestone 3 (Final Site Deployment): $250,000 payable net 45 days from commissioning.",
-        fontsize=10,
-        fontname="helv",
-    )
-    p1.insert_text((50, 340), "3. PERFORMANCE EVALUATION TIERS", fontsize=12, fontname="helv")
-    p1.insert_text(
-        (50, 360),
-        "Deliverables are audited using the standard quality rating matrix:\n"
-        "Tier A: Exceptional (Grade Point 10) - 100% test pass rate with zero defect log.\n"
-        "Tier B: Above Standard (Grade Point 8) - Minor cosmetic variance remediated within 48h.\n"
-        "Tier C: Standard Acceptable (Grade Point 6) - Functional adherence under standard tolerances.\n"
-        "Tier D: Unsatisfactory (Grade Point 2) - Mandatory re-engineering at Contractor expense.",
-        fontsize=10,
-        fontname="helv",
-    )
-
-    # --- Page 2: Liability, Indemnification & Confidentiality ---
-    p2 = doc.new_page(width=595, height=842)
-    p2.insert_text((50, 60), "4. LIMITATION OF LIABILITY & INDEMNIFICATION", fontsize=12, fontname="helv")
-    p2.insert_text(
-        (50, 85),
-        "Except for gross negligence or willful misconduct, neither party shall be liable for indirect,\n"
-        "incidental, special, or consequential damages. Under Section 4.2, the aggregate liability cap\n"
-        "of Contractor under this Agreement is strictly limited to $250,000 USD or the total fees paid\n"
-        "by Client in the preceding twelve (12) months, whichever amount is lesser.",
-        fontsize=10,
-        fontname="helv",
-    )
-    p2.insert_text((50, 165), "5. CONFIDENTIALITY AND NON-DISCLOSURE", fontsize=12, fontname="helv")
-    p2.insert_text(
-        (50, 190),
-        "Each party agrees to maintain in confidence all proprietary and technical information disclosed.\n"
-        "Under Section 5.3, the confidentiality obligations shall survive termination and remain binding\n"
-        "for a duration of three (3) years following the Effective Date of this Agreement.",
-        fontsize=10,
-        fontname="helv",
-    )
-    p2.insert_text((50, 270), "6. INTELLECTUAL PROPERTY RIGHTS", fontsize=12, fontname="helv")
-    p2.insert_text(
-        (50, 295),
-        "All custom software and CAD schematics developed specifically for Client constitute work made\n"
-        "for hire and belong exclusively to Client upon receipt of full milestone payment.",
-        fontsize=10,
-        fontname="helv",
-    )
-
-    # --- Page 3: Governing Law, Dispute Resolution & Signatures ---
-    p3 = doc.new_page(width=595, height=842)
-    p3.insert_text((50, 60), "7. GOVERNING LAW AND JURISDICTION", fontsize=12, fontname="helv")
-    p3.insert_text(
-        (50, 85),
-        "This Agreement and all disputes arising hereunder shall be construed and governed in accordance\n"
-        "with the laws of the State of Delaware, without regard to conflict of law principles.\n"
-        "The parties submit to the exclusive jurisdiction of the state and federal courts in New Castle County.",
-        fontsize=10,
-        fontname="helv",
-    )
-    p3.insert_text((50, 160), "8. DISPUTE RESOLUTION AND ARBITRATION", fontsize=12, fontname="helv")
-    p3.insert_text(
-        (50, 185),
-        "Any unresolved claim shall be submitted to confidential, binding commercial arbitration\n"
-        "conducted in Wilmington, Delaware, under the rules of the American Arbitration Association (AAA).",
-        fontsize=10,
-        fontname="helv",
-    )
-    p3.insert_text((50, 260), "9. EXECUTION AND SIGNATURES", fontsize=12, fontname="helv")
-    p3.insert_text(
-        (50, 285),
-        "IN WITNESS WHEREOF, the authorized representatives of the parties have executed this Agreement:\n\n"
-        "For Meridian Dynamics Corp:                     For Nexus Robotics LLC:\n"
-        "Signature: [Signed / Eleanor Vance]            Signature: [Signed / Marcus Thorne]\n"
-        "Title: Chief Executive Officer                 Title: Managing Director\n"
-        "Date: October 1, 2026                          Date: October 1, 2026",
-        fontsize=10,
-        fontname="helv",
-    )
-
-    pdf_bytes = doc.tobytes()
-    doc.close()
-    return pdf_bytes
+from benchmarks.corpus import generate_demo_contract_pdf as generate_synthetic_contract_pdf  # noqa: E402
 
 
 DEMO_QUESTIONS = [
